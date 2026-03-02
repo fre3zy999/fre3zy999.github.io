@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CineVault - Your premium destination for movie reviews and ratings">
+    <title>CineVault - Movie Reviews & Ratings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo">
+                        <span class="logo-icon">🎬</span>
+                        <span class="logo-text">CineVault</span>
+                    </div>
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to continue to your movies</p>
+                </div>
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                        <span id="login-error" class="error-message"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="show-register">Create one</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo">
+                        <span class="logo-icon">🎬</span>
+                        <span class="logo-text">CineVault</span>
+                    </div>
+                    <h1>Create Account</h1>
+                    <p>Join us for the best movie experience</p>
+                </div>
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" placeholder="Choose a username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <input type="password" id="register-confirm" placeholder="Confirm your password" required>
+                        <span id="register-error" class="error-message"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="show-login">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app-page" class="page">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <span class="logo-icon">🎬</span>
+                    <span class="logo-text">CineVault</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" data-page="home">Home</a>
+                    <a href="#" class="nav-link" data-page="movies">Movies</a>
+                    <a href="#" class="nav-link" data-page="my-reviews">My Reviews</a>
+                </div>
+                <div class="nav-search">
+                    <input type="text" id="search-input" placeholder="Search movies, actors, directors..."
+                        autocomplete="off">
+                    <span class="search-icon">🔍</span>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+                <div class="nav-user">
+                    <span id="user-greeting"></span>
+                    <button id="logout-btn" class="btn btn-outline">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home-section" class="app-section active">
+            <!-- Hero Section -->
+            <div class="hero" id="hero-section">
+                <div class="hero-backdrop"></div>
+                <div class="hero-content">
+                    <div class="hero-info">
+                        <span class="hero-tag">Featured Film</span>
+                        <h1 class="hero-title" id="hero-title"></h1>
+                        <div class="hero-meta">
+                            <span class="hero-year" id="hero-year"></span>
+                            <span class="hero-rating" id="hero-rating"></span>
+                            <span class="hero-genre" id="hero-genre"></span>
+                        </div>
+                        <p class="hero-description" id="hero-description"></p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary btn-lg" id="hero-view-btn">
+                                <span>View Details</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Section -->
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Trending Now</h2>
+                    <a href="#" class="see-all">See All</a>
+                </div>
+                <div class="movies-carousel" id="trending-movies"></div>
+            </div>
+
+            <!-- Top Rated Section -->
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Top Rated</h2>
+                    <a href="#" class="see-all">See All</a>
+                </div>
+                <div class="movies-carousel" id="top-rated-movies"></div>
+            </div>
+
+            <!-- New Releases Section -->
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>New Releases</h2>
+                    <a href="#" class="see-all">See All</a>
+                </div>
+                <div class="movies-carousel" id="new-releases"></div>
+            </div>
+        </section>
+
+        <!-- Movies Section -->
+        <section id="movies-section" class="app-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>All Movies</h2>
+                    <div class="filter-group">
+                        <select id="genre-filter" class="filter-select">
+                            <option value="all">All Genres</option>
+                            <option value="Action">Action</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Thriller">Thriller</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="movies-grid" id="all-movies"></div>
+            </div>
+        </section>
+
+        <!-- My Reviews Section -->
+        <section id="my-reviews-section" class="app-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>My Reviews</h2>
+                </div>
+                <div class="reviews-list" id="user-reviews"></div>
+            </div>
+        </section>
+
+        <!-- Movie Detail Modal -->
+        <div id="movie-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" id="close-modal">&times;</button>
+                <div class="modal-body">
+                    <div class="movie-detail">
+                        <div class="movie-poster-large">
+                            <img id="modal-poster" src="" alt="">
+                        </div>
+                        <div class="movie-info">
+                            <h1 id="modal-title"></h1>
+                            <div class="movie-meta">
+                                <span id="modal-year"></span>
+                                <span id="modal-duration"></span>
+                                <span id="modal-genre"></span>
+                            </div>
+                            <div class="movie-rating-large">
+                                <div class="stars" id="modal-stars"></div>
+                                <span id="modal-rating"></span>
+                                <span id="modal-votes"></span>
+                            </div>
+                            <p id="modal-description"></p>
+                            <div class="movie-cast">
+                                <h3>Cast</h3>
+                                <p id="modal-cast"></p>
+                            </div>
+                            <div class="movie-director">
+                                <h3>Director</h3>
+                                <p id="modal-director"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reviews-section">
+                        <h2>Reviews</h2>
+                        <div class="add-review" id="add-review-section">
+                            <h3>Write a Review</h3>
+                            <form id="review-form">
+                                <div class="rating-input">
+                                    <span>Your Rating:</span>
+                                    <div class="star-input" id="star-input">
+                                        <span class="star" data-value="1">★</span>
+                                        <span class="star" data-value="2">★</span>
+                                        <span class="star" data-value="3">★</span>
+                                        <span class="star" data-value="4">★</span>
+                                        <span class="star" data-value="5">★</span>
+                                    </div>
+                                </div>
+                                <textarea id="review-text" placeholder="Share your thoughts about this movie..."
+                                    required></textarea>
+                                <button type="submit" class="btn btn-primary">Submit Review</button>
+                            </form>
+                        </div>
+                        <div class="reviews-list" id="movie-reviews"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="tmdb-service.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
